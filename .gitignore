@@ -7,3 +7,11 @@ bin/
 .classpath
 .project
 .settings/
+prometheus-data/
+grafana-data/
+
+# LR7: local secrets and temporary invalid configuration
+config/local-secrets.properties
+config/local-invalid.properties
+config/local-experiment.properties
+.env

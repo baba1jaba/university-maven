@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
+import university.config.ApplicationConfig;
+import university.monitoring.MetricsConfiguration;
 import university.model.Course;
 import university.model.Enrollment;
 import university.model.Student;
@@ -18,7 +20,8 @@ class EnrollmentServiceTest {
     @Test
     void enrollSucceedsWhenStudentIsNewOnCourse() {
         CourseRepository repository = new InMemoryCourseRepository();
-        EnrollmentService service = new EnrollmentService(repository);
+        EnrollmentService service = new EnrollmentService(repository, new MetricsConfiguration(),
+                new ApplicationConfig("test", 2, 2), null);
         Student anna = new Student(1, "Анна Смирнова");
         Course javaCourse = javaCourse();
 
@@ -33,7 +36,8 @@ class EnrollmentServiceTest {
     @Test
     void enrollFailsWhenStudentOrCourseIsMissing() {
         CourseRepository repository = new InMemoryCourseRepository();
-        EnrollmentService service = new EnrollmentService(repository);
+        EnrollmentService service = new EnrollmentService(repository, new MetricsConfiguration(),
+                new ApplicationConfig("test", 2, 2), null);
 
         assertThrows(IllegalArgumentException.class, () ->
                 service.enroll(new Student(1, "Анна Смирнова"), null)
@@ -44,7 +48,8 @@ class EnrollmentServiceTest {
     @Test
     void enrollFailsWhenStudentAlreadyEnrolled() {
         CourseRepository repository = new InMemoryCourseRepository();
-        EnrollmentService service = new EnrollmentService(repository);
+        EnrollmentService service = new EnrollmentService(repository, new MetricsConfiguration(),
+                new ApplicationConfig("test", 2, 2), null);
         Student anna = new Student(1, "Анна Смирнова");
         Student boris = new Student(2, "Борис Козлов");
         Course javaCourse = javaCourse();
@@ -64,7 +69,8 @@ class EnrollmentServiceTest {
     @Test
     void isEnrolledReturnsTrueOnlyAfterEnroll() {
         CourseRepository repository = new InMemoryCourseRepository();
-        EnrollmentService service = new EnrollmentService(repository);
+        EnrollmentService service = new EnrollmentService(repository, new MetricsConfiguration(),
+                new ApplicationConfig("test", 2, 2), null);
         Student anna = new Student(1, "Анна Смирнова");
         Course javaCourse = javaCourse();
 

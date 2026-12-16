@@ -12,5 +12,11 @@ public interface CourseRepository {
 
     Enrollment findById(int id);
 
+    long countByStudent(int studentId);
+
+    long countByCourse(int courseId);
+
+    void replace(Enrollment enrollment);
+
     Enrollment findByStudentAndCourse(int studentId, int courseId);
 }

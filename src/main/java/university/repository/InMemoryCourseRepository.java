@@ -36,4 +36,28 @@ public class InMemoryCourseRepository implements CourseRepository {
         }
         return null;
     }
+    @Override
+    public long countByStudent(int studentId) {
+        return enrollments.stream()
+                .filter(enrollment -> enrollment.getStudent().getId() == studentId)
+                .count();
+    }
+
+    @Override
+    public long countByCourse(int courseId) {
+        return enrollments.stream()
+                .filter(enrollment -> enrollment.getCourse().getId() == courseId)
+                .count();
+    }
+
+    @Override
+    public void replace(Enrollment enrollment) {
+        for (int i = 0; i < enrollments.size(); i++) {
+            if (enrollments.get(i).getId() == enrollment.getId()) {
+                enrollments.set(i, enrollment);
+                return;
+            }
+        }
+        throw new IllegalArgumentException("Enrollment not found");
+    }
 }
